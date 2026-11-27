@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Piano Studio</title>
 
 <style>
@@ -201,33 +200,37 @@ button:disabled {
 /* CHORD HIGHLIGHT */
 
 .white-key.chord-highlight {
-  background:#e5ddff;
-  border:2px solid #a18aff;
-  color:#674de0;
+  background:#e5ddff !important;
+  border:2px solid #a18aff !important;
+  color:#674de0 !important;
+  box-shadow:inset 0 0 12px rgba(128,101,245,.18);
 }
 
 .black-key.chord-highlight {
-  background:#7056df;
-  border:2px solid #b5a5ff;
+  background:#7056df !important;
+  border:2px solid #b5a5ff !important;
+  box-shadow:0 0 12px rgba(112,86,223,.35);
 }
 
+/* NEXT NOTE */
+
 .white-key.next-note {
-  background:#bce9c8;
-  border:3px solid #55ad70;
-  color:#236b39;
-  box-shadow:0 0 15px rgba(85,173,112,.3);
+  background:#bce9c8 !important;
+  border:3px solid #55ad70 !important;
+  color:#236b39 !important;
+  box-shadow:0 0 18px rgba(85,173,112,.5);
 }
 
 .black-key.next-note {
-  background:#55ad70;
-  border:3px solid #236b39;
-  box-shadow:0 0 15px rgba(85,173,112,.3);
+  background:#238d4b !important;
+  border:3px solid #bce9c8 !important;
+  box-shadow:0 0 18px rgba(35,141,75,.65);
 }
 
 .white-key.correct-note,
 .black-key.correct-note {
-  background:#bce9c8;
-  border:3px solid #55ad70;
+  background:#bce9c8 !important;
+  border:3px solid #55ad70 !important;
 }
 
 /* PIANO CONTROLS */
@@ -447,364 +450,306 @@ button:disabled {
 <!-- NAVIGATION -->
 
 <nav class="top-nav">
-
-<a href="index.html">Home</a>
-<a href="weekly-dashboard.html">Weekly</a>
-<a href="scripts.html">Library</a>
-<a href="calendar.html">Creator</a>
-<a href="piano.html" class="active">Piano</a>
-
+  <a href="index.html">Home</a>
+  <a href="weekly-dashboard.html">Weekly</a>
+  <a href="scripts.html">Library</a>
+  <a href="calendar.html">Creator</a>
+  <a href="piano.html" class="active">Piano</a>
 </nav>
-
 
 <!-- HEADER -->
 
 <header class="header">
 
-<div>
-<h1>Piano Studio</h1>
-<p>Learn • Practice • Experiment • Compose</p>
-</div>
+  <div>
+    <h1>Piano Studio</h1>
+    <p>Learn • Practice • Experiment • Compose</p>
+  </div>
 
-<button onclick="stopAll()">Stop Playback</button>
+  <button onclick="stopAll()">Stop Playback</button>
 
 </header>
-
 
 <!-- OVERVIEW -->
 
 <section class="studio-grid">
 
-<div class="stat">
-<small>Studio</small>
-<h2>Virtual Piano</h2>
-</div>
+  <div class="stat">
+    <small>Studio</small>
+    <h2>Virtual Piano</h2>
+  </div>
 
-<div class="stat">
-<small>Practice Mode</small>
-<h2 id="currentMode">Free Play</h2>
-</div>
+  <div class="stat">
+    <small>Practice Mode</small>
+    <h2 id="currentMode">Free Play</h2>
+  </div>
 
-<div class="stat">
-<small>Notes Played</small>
-<h2 id="notesPlayed">0</h2>
-</div>
+  <div class="stat">
+    <small>Notes Played</small>
+    <h2 id="notesPlayed">0</h2>
+  </div>
 
 </section>
-
 
 <!-- VIRTUAL PIANO -->
 
 <section class="card">
 
-<div class="piano-controls">
+  <div class="piano-controls">
 
-<h2 class="section-title">Virtual Piano</h2>
+    <h2 class="section-title">Virtual Piano</h2>
 
-<div>
-<button onclick="setOctave(-1)">− Octave</button>
-<button onclick="setOctave(1)">+ Octave</button>
-</div>
+    <div>
+      <button onclick="setOctave(-1)">− Octave</button>
+      <button onclick="setOctave(1)">+ Octave</button>
+    </div>
 
-</div>
+  </div>
 
-<p class="muted">
-Play using your mouse or laptop keyboard.
-</p>
+  <p class="muted">
+    Play using your mouse or laptop keyboard.
+  </p>
 
-<div class="piano-container">
+  <div class="piano-container">
+    <div class="keyboard" id="keyboard"></div>
+  </div>
 
-<div class="keyboard" id="keyboard"></div>
-
-</div>
-
-<p class="muted">
-White keys: A S D F G H J K
-<br>
-Black keys: W E T Y U
-</p>
+  <p class="muted">
+    White keys: A S D F G H J K
+    <br>
+    Black keys: W E T Y U
+  </p>
 
 </section>
-
 
 <!-- MUSIC WORKSPACE -->
 
 <section class="card">
 
-<h2 class="section-title">Music Workspace</h2>
+  <h2 class="section-title">Music Workspace</h2>
+
+  <div class="tabs">
+
+    <div class="tab active" onclick="openTab('scales',this)">Scales</div>
+    <div class="tab" onclick="openTab('chords',this)">Chords</div>
+    <div class="tab" onclick="openTab('melody',this)">Melody Studio</div>
+    <div class="tab" onclick="openTab('sargam',this)">Sargam</div>
+    <div class="tab" onclick="openTab('composition',this)">Composition Pad</div>
+
+  </div>
 
-<div class="tabs">
+  <!-- SCALES -->
 
-<div class="tab active" onclick="openTab('scales',this)">
-Scales
-</div>
+  <div class="tab-content active" id="scales">
 
-<div class="tab" onclick="openTab('chords',this)">
-Chords
-</div>
+    <h3>Scale Practice</h3>
+    <br>
 
-<div class="tab" onclick="openTab('melody',this)">
-Melody Studio
-</div>
+    <select id="scaleSelect">
+      <option value="major">Major Scale</option>
+      <option value="minor">Natural Minor Scale</option>
+      <option value="harmonic">Harmonic Minor</option>
+      <option value="pentatonic">Major Pentatonic</option>
+      <option value="blues">Blues Scale</option>
+    </select>
 
-<div class="tab" onclick="openTab('sargam',this)">
-Sargam
-</div>
+    <select id="rootSelect">
+      <option value="C">C</option>
+      <option value="D">D</option>
+      <option value="E">E</option>
+      <option value="F">F</option>
+      <option value="G">G</option>
+      <option value="A">A</option>
+      <option value="B">B</option>
+    </select>
 
-<div class="tab" onclick="openTab('composition',this)">
-Composition Pad
-</div>
+    <div class="action-row">
+      <button class="primary" onclick="playScale()">Play Scale</button>
+      <button onclick="showScale()">Show Notes</button>
+    </div>
 
-</div>
+    <div class="note-display" id="scaleNotes">
+      Select a scale to begin.
+    </div>
 
+  </div>
 
-<!-- SCALES -->
+  <!-- CHORDS -->
 
-<div class="tab-content active" id="scales">
+  <div class="tab-content" id="chords">
 
-<h3>Scale Practice</h3>
+    <h3>Chord Practice</h3>
+    <br>
 
-<br>
+    <select id="chordSelect">
+      <option value="major">Major</option>
+      <option value="minor">Minor</option>
+      <option value="diminished">Diminished</option>
+      <option value="augmented">Augmented</option>
+      <option value="major7">Major 7th</option>
+      <option value="minor7">Minor 7th</option>
+      <option value="dominant7">Dominant 7th</option>
+    </select>
 
-<select id="scaleSelect">
+    <select id="chordRoot">
+      <option>C</option>
+      <option>D</option>
+      <option>E</option>
+      <option>F</option>
+      <option>G</option>
+      <option>A</option>
+      <option>B</option>
+    </select>
 
-<option value="major">Major Scale</option>
-<option value="minor">Natural Minor Scale</option>
-<option value="harmonic">Harmonic Minor</option>
-<option value="pentatonic">Major Pentatonic</option>
-<option value="blues">Blues Scale</option>
+    <div class="action-row">
+      <button class="primary" onclick="playChord()">Play Chord</button>
+      <button onclick="showChord()">Show Notes</button>
+    </div>
 
-</select>
+    <div class="note-display" id="chordNotes">
+      Select a chord to begin.
+    </div>
 
-<select id="rootSelect">
+    <!-- CHORD LEARNING MODE -->
 
-<option value="C">C</option>
-<option value="D">D</option>
-<option value="E">E</option>
-<option value="F">F</option>
-<option value="G">G</option>
-<option value="A">A</option>
-<option value="B">B</option>
+    <div class="chord-learning">
 
-</select>
+      <h3>Chord Learning Mode</h3>
 
-<div class="action-row">
+      <p class="muted">
+        Enter a chord name. The piano will highlight every chord key and guide you through each note.
+      </p>
 
-<button class="primary" onclick="playScale()">Play Scale</button>
-<button onclick="showScale()">Show Notes</button>
+      <div class="chord-input-row">
 
-</div>
+        <input
+          type="text"
+          id="chordInput"
+          placeholder="Example: C, Am, G7, Fmaj7"
+          autocomplete="off"
+        >
 
-<div class="note-display" id="scaleNotes">
-Select a scale to begin.
-</div>
+        <button class="primary" onclick="loadLearningChord()">
+          Show Chord
+        </button>
 
-</div>
+      </div>
 
+      <div class="chord-guide">
 
-<!-- CHORDS -->
+        <h3 id="learningChordName">Chord Practice</h3>
 
-<div class="tab-content" id="chords">
+        <p class="muted">
+          Purple = Chord notes | Green = Play this note next
+        </p>
 
-<h3>Chord Practice</h3>
+        <div class="chord-progress" id="chordProgress"></div>
 
-<br>
+        <p class="next-instruction" id="nextInstruction">
+          Enter a chord to begin.
+        </p>
 
-<select id="chordSelect">
+        <p class="chord-status" id="chordStatus">
+          Waiting for chord.
+        </p>
 
-<option value="major">Major</option>
-<option value="minor">Minor</option>
-<option value="diminished">Diminished</option>
-<option value="augmented">Augmented</option>
-<option value="major7">Major 7th</option>
-<option value="minor7">Minor 7th</option>
-<option value="dominant7">Dominant 7th</option>
+        <div class="action-row">
 
-</select>
+          <button class="primary" onclick="nextChordNote()">Next Note →</button>
+          <button onclick="resetChordPractice()">Reset</button>
+          <button onclick="playFullChord()">Play Full Chord</button>
 
-<select id="chordRoot">
+        </div>
 
-<option>C</option>
-<option>D</option>
-<option>E</option>
-<option>F</option>
-<option>G</option>
-<option>A</option>
-<option>B</option>
+        <p class="chord-help">
+          Supported examples: C, Cm, C#, Db, Am, Dm, G7, Cmaj7, Am7, Bdim, Csus2, Csus4.
+        </p>
 
-</select>
+      </div>
 
-<div class="action-row">
+    </div>
 
-<button class="primary" onclick="playChord()">Play Chord</button>
-<button onclick="showChord()">Show Notes</button>
+  </div>
 
-</div>
+  <!-- MELODY -->
 
-<div class="note-display" id="chordNotes">
-Select a chord to begin.
-</div>
+  <div class="tab-content" id="melody">
 
+    <h3>Melody Studio</h3>
 
-<!-- CHORD LEARNING MODE -->
+    <p class="muted">
+      Experiment with note sequences and melodic patterns.
+    </p>
 
-<div class="chord-learning">
+    <textarea
+      class="composition-area"
+      id="melodyInput"
+      placeholder="Example: C D E G E D C"
+    ></textarea>
 
-<h3>Chord Learning Mode</h3>
+    <div class="action-row">
+      <button class="primary" onclick="playMelody()">Play Melody</button>
+      <button onclick="clearMelody()">Clear</button>
+    </div>
 
-<p class="muted">
-Enter a chord name. The piano will highlight every chord key and guide you through each note.
-</p>
+  </div>
 
-<div class="chord-input-row">
+  <!-- SARGAM -->
 
-<input
-type="text"
-id="chordInput"
-placeholder="Example: C, Am, G7, Fmaj7"
-autocomplete="off"
->
+  <div class="tab-content" id="sargam">
 
-<button class="primary" onclick="loadLearningChord()">
-Show Chord
-</button>
+    <h3>Sargam Practice</h3>
 
-</div>
+    <p class="muted">
+      Practice Indian classical note sequences.
+    </p>
 
-<div class="chord-guide">
+    <div class="note-display">
+      <span class="note-chip">Sa</span>
+      <span class="note-chip">Re</span>
+      <span class="note-chip">Ga</span>
+      <span class="note-chip">Ma</span>
+      <span class="note-chip">Pa</span>
+      <span class="note-chip">Dha</span>
+      <span class="note-chip">Ni</span>
+      <span class="note-chip">Sa'</span>
+    </div>
 
-<h3 id="learningChordName">Chord Practice</h3>
+    <textarea
+      class="composition-area"
+      id="sargamInput"
+      placeholder="Example: Sa Re Ga Ma | Ga Re Sa"
+    ></textarea>
 
-<p class="muted">
-Purple = Chord notes | Green = Play this note next
-</p>
+    <div class="action-row">
+      <button class="primary" onclick="playSargam()">Play Sargam</button>
+      <button onclick="clearSargam()">Clear</button>
+    </div>
 
-<div class="chord-progress" id="chordProgress"></div>
+  </div>
 
-<p class="next-instruction" id="nextInstruction">
-Enter a chord to begin.
-</p>
+  <!-- COMPOSITION -->
 
-<p class="chord-status" id="chordStatus">
-Waiting for chord.
-</p>
+  <div class="tab-content" id="composition">
 
-<div class="action-row">
+    <h3>Composition Pad</h3>
 
-<button class="primary" onclick="nextChordNote()">
-Next Note →
-</button>
+    <p class="muted">
+      Create, record and replay your musical ideas.
+    </p>
 
-<button onclick="resetChordPractice()">
-Reset
-</button>
+    <div class="note-display" id="recordedNotes">
+      Your recorded notes will appear here.
+    </div>
 
-<button onclick="playFullChord()">
-Play Full Chord
-</button>
+    <div class="action-row">
+      <button class="primary" onclick="startRecording()">Start Recording</button>
+      <button onclick="stopRecording()">Stop Recording</button>
+      <button onclick="replayRecording()">Replay</button>
+      <button onclick="clearRecording()">Clear</button>
+    </div>
 
-</div>
-
-<p class="chord-help">
-Supported examples: C, Cm, C#, Db, Am, Dm, G7, Cmaj7, Am7, Bdim, Csus2, Csus4.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- MELODY -->
-
-<div class="tab-content" id="melody">
-
-<h3>Melody Studio</h3>
-
-<p class="muted">
-Experiment with note sequences and melodic patterns.
-</p>
-
-<textarea
-class="composition-area"
-id="melodyInput"
-placeholder="Example: C D E G E D C"
-></textarea>
-
-<div class="action-row">
-
-<button class="primary" onclick="playMelody()">Play Melody</button>
-<button onclick="clearMelody()">Clear</button>
-
-</div>
-
-</div>
-
-
-<!-- SARGAM -->
-
-<div class="tab-content" id="sargam">
-
-<h3>Sargam Practice</h3>
-
-<p class="muted">
-Practice Indian classical note sequences.
-</p>
-
-<div class="note-display">
-
-<span class="note-chip">Sa</span>
-<span class="note-chip">Re</span>
-<span class="note-chip">Ga</span>
-<span class="note-chip">Ma</span>
-<span class="note-chip">Pa</span>
-<span class="note-chip">Dha</span>
-<span class="note-chip">Ni</span>
-<span class="note-chip">Sa'</span>
-
-</div>
-
-<textarea
-class="composition-area"
-id="sargamInput"
-placeholder="Example: Sa Re Ga Ma | Ga Re Sa"
-></textarea>
-
-<div class="action-row">
-
-<button class="primary" onclick="playSargam()">Play Sargam</button>
-<button onclick="clearSargam()">Clear</button>
-
-</div>
-
-</div>
-
-
-<!-- COMPOSITION -->
-
-<div class="tab-content" id="composition">
-
-<h3>Composition Pad</h3>
-
-<p class="muted">
-Create, record and replay your musical ideas.
-</p>
-
-<div class="note-display" id="recordedNotes">
-Your recorded notes will appear here.
-</div>
-
-<div class="action-row">
-
-<button class="primary" onclick="startRecording()">Start Recording</button>
-<button onclick="stopRecording()">Stop Recording</button>
-<button onclick="replayRecording()">Replay</button>
-<button onclick="clearRecording()">Clear</button>
-
-</div>
-
-</div>
+  </div>
 
 </section>
 
@@ -822,13 +767,12 @@ const audioContext = new (
 
 let octave = 4;
 let played = 0;
-
 let activeOscillators = [];
+let stopSequence = false;
 
 function frequency(note, oct) {
 
-  const midi =
-    12 * (oct + 1) + semitones[note];
+  const midi = 12 * (oct + 1) + semitones[note];
 
   return 440 * Math.pow(2, (midi - 69) / 12);
 
@@ -876,6 +820,7 @@ function playNote(note, oct = octave, duration = .8) {
       oct,
       time: performance.now()
     });
+
     renderRecording();
   }
 
@@ -892,7 +837,6 @@ function stopAll() {
   });
 
   activeOscillators = [];
-
   stopSequence = true;
 
 }
@@ -1057,6 +1001,9 @@ function generateKeyboard() {
 
   });
 
+  // Restore chord highlights if a chord is already loaded.
+  highlightChordKeys();
+
 }
 
 generateKeyboard();
@@ -1077,7 +1024,6 @@ document.addEventListener("keydown", e => {
   ) return;
 
   const key = e.key.toUpperCase();
-
   const mapped = noteMap[key];
 
   if (!mapped) return;
@@ -1098,8 +1044,15 @@ document.addEventListener("keyup", e => {
 
   if (!mapped) return;
 
-  document.querySelectorAll(".white-key,.black-key")
-    .forEach(el => el.classList.remove("active"));
+  const element = [...document.querySelectorAll(".white-key,.black-key")]
+    .find(el =>
+      el.dataset.note === mapped.note &&
+      Number(el.dataset.octaveOffset) === mapped.offset
+    );
+
+  if (element) {
+    element.classList.remove("active");
+  }
 
 });
 
@@ -1159,8 +1112,6 @@ function openTab(id,element) {
    SEQUENCE PLAYBACK
 ===================================== */
 
-let stopSequence = false;
-
 async function playSequence(notes, delay = 400) {
 
   stopSequence = false;
@@ -1185,13 +1136,9 @@ async function playSequence(notes, delay = 400) {
 const scaleIntervals = {
 
   major:[0,2,4,5,7,9,11,12],
-
   minor:[0,2,3,5,7,8,10,12],
-
   harmonic:[0,2,3,5,7,8,11,12],
-
   pentatonic:[0,2,4,7,9,12],
-
   blues:[0,3,5,6,7,10,12]
 
 };
@@ -1199,7 +1146,6 @@ const scaleIntervals = {
 function getScale() {
 
   const root = document.getElementById("rootSelect").value;
-
   const type = document.getElementById("scaleSelect").value;
 
   const start = semitones[root];
@@ -1235,17 +1181,11 @@ async function playScale() {
 const chordIntervals = {
 
   major:[0,4,7],
-
   minor:[0,3,7],
-
   diminished:[0,3,6],
-
   augmented:[0,4,8],
-
   major7:[0,4,7,11],
-
   minor7:[0,3,7,10],
-
   dominant7:[0,4,7,10]
 
 };
@@ -1253,7 +1193,6 @@ const chordIntervals = {
 function getChord() {
 
   const root = document.getElementById("chordRoot").value;
-
   const type = document.getElementById("chordSelect").value;
 
   return chordIntervals[type].map(i =>
@@ -1288,45 +1227,54 @@ let learningNotes = [];
 let currentChordStep = 0;
 let learningChordOctave = 4;
 
+/*
+  Chord suffixes are normalized to lowercase.
+  This avoids the old M / m duplicate-key bug.
+*/
+
 const learningChordTypes = {
 
   "":[0,4,7],
 
-  "M":[0,4,7],
-  "MAJ":[0,4,7],
-  "MAJOR":[0,4,7],
-
-  "M":[0,4,7],
-  "MIN":[0,3,7],
-  "MINOR":[0,3,7],
-  "M7":[0,3,7,10],
-
-  "MAJ7":[0,4,7,11],
+  "m":[0,3,7],
+  "maj":[0,4,7],
+  "major":[0,4,7],
 
   "7":[0,4,7,10],
+  "maj7":[0,4,7,11],
+  "m7":[0,3,7,10],
+  "min7":[0,3,7,10],
 
-  "DIM":[0,3,6],
-  "DIM7":[0,3,6,9],
+  "dim":[0,3,6],
+  "dim7":[0,3,6,9],
 
-  "AUG":[0,4,8],
+  "aug":[0,4,8],
 
-  "SUS2":[0,2,7],
-  "SUS4":[0,5,7],
+  "sus2":[0,2,7],
+  "sus4":[0,5,7],
 
-  "M7B5":[0,3,6,10]
+  "m7b5":[0,3,6,10]
 
 };
 
+
+/* LOAD CHORD */
+
 function loadLearningChord() {
 
-  const input = document
+  const rawInput = document
     .getElementById("chordInput")
-    .value.trim()
-    .replace(/\s+/g,"")
-    .toUpperCase();
+    .value
+    .trim()
+    .replace(/\s+/g,"");
 
-  const match = input.match(
-    /^([A-G])(#|B)?(MAJOR|MINOR|MAJ7|MIN7|M7B5|DIM7|SUS2|SUS4|DIM|AUG|MAJ|MIN|M7|M|7)?$/
+  /*
+    Preserve suffix case long enough to distinguish
+    Cmaj7 from Cm7 and C from Cm.
+  */
+
+  const match = rawInput.match(
+    /^([A-Ga-g])([#b]?)(.*)$/
   );
 
   if (!match) {
@@ -1337,22 +1285,19 @@ function loadLearningChord() {
 
   }
 
-  const root = match[1] + (match[2] || "");
+  const rootLetter = match[1].toUpperCase();
+  const accidental = match[2];
+  const suffix = match[3].toLowerCase();
 
-  let type = match[3] || "";
-
-  if (type === "MINOR") type = "MIN";
-  if (type === "MAJOR") type = "MAJ";
-
-  if (type === "MIN7") type = "M7";
+  const root = rootLetter + accidental;
 
   const rootSemitone = semitones[root];
 
-  const intervals = learningChordTypes[type];
+  const intervals = learningChordTypes[suffix];
 
   if (rootSemitone === undefined || !intervals) {
 
-    alert("This chord is not supported.");
+    alert("Unsupported chord. Check the chord name.");
 
     return;
 
@@ -1367,19 +1312,21 @@ function loadLearningChord() {
   learningChordOctave = octave;
 
   document.getElementById("learningChordName").innerText =
-    input + " Chord";
+    rawInput + " Chord";
 
   renderChordSteps();
 
   highlightChordKeys();
 
   document.getElementById("chordStatus").innerText =
-    "Chord loaded. Play the highlighted green key.";
+    "Chord loaded. Play the green highlighted key.";
 
 }
 
 
-/* RENDER CHORD STEPS */
+/* =====================================
+   RENDER CHORD STEPS
+===================================== */
 
 function renderChordSteps() {
 
@@ -1425,36 +1372,48 @@ function renderChordSteps() {
 }
 
 
-/* HIGHLIGHT PIANO KEYS */
+/* =====================================
+   HIGHLIGHT PIANO KEYS
+===================================== */
 
 function highlightChordKeys() {
 
-  document.querySelectorAll(".white-key,.black-key")
-    .forEach(key => {
+  const keys = document.querySelectorAll(
+    ".white-key, .black-key"
+  );
 
-      key.classList.remove(
-        "chord-highlight",
-        "next-note",
-        "correct-note"
-      );
+  // First remove every old chord highlight.
+  keys.forEach(key => {
 
-    });
+    key.classList.remove(
+      "chord-highlight",
+      "next-note",
+      "correct-note"
+    );
+
+  });
 
   if (!learningNotes.length) return;
 
-  document.querySelectorAll(".white-key,.black-key")
-    .forEach(key => {
+  // Highlight all notes belonging to the chord.
+  keys.forEach(key => {
 
-      const note = key.dataset.note;
+    const note = key.dataset.note;
 
-      if (learningNotes.includes(note)) {
-        key.classList.add("chord-highlight");
-      }
+    if (learningNotes.includes(note)) {
+      key.classList.add("chord-highlight");
+    }
 
-      if (
-        currentChordStep < learningNotes.length &&
-        note === learningNotes[currentChordStep]
-      ) {
+  });
+
+  // Highlight only the next note in green.
+  if (currentChordStep < learningNotes.length) {
+
+    const nextNote = learningNotes[currentChordStep];
+
+    keys.forEach(key => {
+
+      if (key.dataset.note === nextNote) {
 
         key.classList.remove("chord-highlight");
         key.classList.add("next-note");
@@ -1463,10 +1422,14 @@ function highlightChordKeys() {
 
     });
 
+  }
+
 }
 
 
-/* DETECT CORRECT NOTE */
+/* =====================================
+   DETECT CORRECT NOTE
+===================================== */
 
 function checkChordNote(note, playedOctave) {
 
@@ -1507,7 +1470,9 @@ function checkChordNote(note, playedOctave) {
 }
 
 
-/* MANUAL NEXT NOTE */
+/* =====================================
+   MANUAL NEXT NOTE
+===================================== */
 
 function nextChordNote() {
 
@@ -1522,12 +1487,16 @@ function nextChordNote() {
   highlightChordKeys();
 
   document.getElementById("chordStatus").innerText =
-    "Practice moved to the next note.";
+    currentChordStep === learningNotes.length
+      ? "Chord practice completed."
+      : "Practice moved to the next note.";
 
 }
 
 
-/* RESET CHORD */
+/* =====================================
+   RESET CHORD
+===================================== */
 
 function resetChordPractice() {
 
@@ -1545,7 +1514,9 @@ function resetChordPractice() {
 }
 
 
-/* PLAY FULL CHORD */
+/* =====================================
+   PLAY FULL CHORD
+===================================== */
 
 function playFullChord() {
 
@@ -1560,6 +1531,18 @@ function playFullChord() {
 }
 
 
+/* ENTER KEY SUPPORT */
+
+document.getElementById("chordInput")
+  .addEventListener("keydown", e => {
+
+    if (e.key === "Enter") {
+      loadLearningChord();
+    }
+
+  });
+
+
 /* =====================================
    MELODY STUDIO
 ===================================== */
@@ -1567,7 +1550,8 @@ function playFullChord() {
 async function playMelody() {
 
   const notes = document.getElementById("melodyInput")
-    .value.toUpperCase()
+    .value
+    .toUpperCase()
     .trim()
     .split(/\s+/);
 
@@ -1605,7 +1589,8 @@ const sargamMap = {
 async function playSargam() {
 
   const sequence = document.getElementById("sargamInput")
-    .value.toUpperCase()
+    .value
+    .toUpperCase()
     .replace(/\|/g," ")
     .trim()
     .split(/\s+/);
@@ -1675,11 +1660,12 @@ async function replayRecording() {
 
   stopAll();
 
+  // Reset the stop flag after stopping existing playback.
+  stopSequence = false;
+
   const copy = [...recorded];
 
-  const firstTime = copy[0].time;
-
-  for (let i=0;i<copy.length;i++) {
+  for (let i=0; i<copy.length; i++) {
 
     if (stopSequence) break;
 
@@ -1718,10 +1704,12 @@ function clearRecording() {
 
 
 /* =====================================
-   END
+   INITIAL STATE
 ===================================== */
+
+highlightChordKeys();
 
 </script>
 
 </body>
-</html>  
+</html>
