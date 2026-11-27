@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Piano Studio</title>
+
+<style>
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background:#f6f7fb;
+  color:#222;
+  padding:30px;
+}
+
+.top-nav {
+  display:flex;
+  gap:12px;
+  margin-bottom:35px;
+}
+
+.top-nav a {
+  text-decoration:none;
+  color:#777;
+  padding:11px 18px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+.top-nav a.active {
+  background:#eee9ff;
+  color:#795cf6;
+  font-weight:600;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.header h1 {
+  font-size:42px;
+  letter-spacing:-1.5px;
+}
+
+.header p {
+  color:#888;
+  margin-top:7px;
+}
+
+.card {
+  background:white;
+  padding:25px;
+  border-radius:22px;
+  border:1px solid #ececf2;
+  box-shadow:0 5px 20px rgba(0,0,0,.025);
+  margin-bottom:22px;
+}
+
+.section-title {
+  font-size:21px;
+  margin-bottom:20px;
+}
+
+.studio-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.stat {
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  border:1px solid #ececf2;
+}
+
+.stat small {
+  color:#999;
+}
+
+.stat h2 {
+  margin-top:8px;
+  font-size:26px;
+}
+
+/* PIANO */
+
+.piano-container {
+  overflow-x:auto;
+  padding:15px 0 25px;
+}
+
+.keyboard {
+  display:flex;
+  position:relative;
+  width:max-content;
+  height:230px;
+  margin:auto;
+}
+
+.white-key {
+  width:65px;
+  height:220px;
+  background:white;
+  border:1px solid #cfd1da;
+  border-radius:0 0 9px 9px;
+  position:relative;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding-bottom:12px;
+  color:#777;
+  font-size:12px;
+  user-select:none;
+}
+
+.white-key.active {
+  background:#e9e2ff;
+  transform:translateY(3px);
+}
+
+.black-key {
+  width:40px;
+  height:135px;
+  background:#292936;
+  border-radius:0 0 6px 6px;
+  position:absolute;
+  z-index:2;
+  top:0;
+  cursor:pointer;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding-bottom:10px;
+  font-size:11px;
+  user-select:none;
+}
+
+.black-key.active {
+  background:#8065f5;
+}
+
+.piano-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+button, select {
+  padding:11px 17px;
+  border:1px solid #e8e6f0;
+  border-radius:11px;
+  background:white;
+  cursor:pointer;
+  font-size:13px;
+}
+
+button.primary {
+  background:#8872f6;
+  color:white;
+  border:none;
+}
+
+button:hover {
+  opacity:.85;
+}
+
+/* STUDIO TABS */
+
+.tabs {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.tab {
+  padding:12px 20px;
+  background:#f4f3f8;
+  border-radius:12px;
+  color:#777;
+  cursor:pointer;
+}
+
+.tab.active {
+  background:#eee9ff;
+  color:#795cf6;
+  font-weight:600;
+}
+
+.tab-content {
+  display:none;
+}
+
+.tab-content.active {
+  display:block;
+}
+
+.practice-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.practice-item {
+  padding:20px;
+  border:1px solid #eee;
+  border-radius:16px;
+}
+
+.practice-item h3 {
+  margin-bottom:10px;
+}
+
+.muted {
+  color:#999;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* COMPOSITION */
+
+.composition-area {
+  width:100%;
+  min-height:160px;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:15px;
+  font-family:inherit;
+  resize:vertical;
+  outline:none;
+  margin:15px 0;
+}
+
+.note-display {
+  min-height:55px;
+  background:#f7f5ff;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.note-chip {
+  background:#e9e2ff;
+  color:#765cf0;
+  padding:8px 13px;
+  border-radius:9px;
+  font-weight:600;
+}
+
+.action-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+@media(max-width:850px) {
+
+  .studio-grid,
+  .practice-grid {
+    grid-template-columns:1fr;
+  }
+
+  .header {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .header h1 {
+    font-size:34px;
+  }
+
+  body {
+    padding:16px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="top-nav">
+
+<a href="index.html">Home</a>
+<a href="weekly-dashboard.html">Weekly</a>
+<a href="scripts.html">Library</a>
+<a href="calendar.html">Creator</a>
+<a href="piano.html" class="active">Piano</a>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div>
+<h1>Piano Studio</h1>
+<p>Learn • Practice • Experiment • Compose</p>
+</div>
+
+<div>
+<button onclick="stopAll()">Stop Playback</button>
+</div>
+
+</header>
+
+
+<!-- OVERVIEW -->
+
+<section class="studio-grid">
+
+<div class="stat">
+<small>Studio</small>
+<h2>Virtual Piano</h2>
+</div>
+
+<div class="stat">
+<small>Practice Mode</small>
+<h2 id="currentMode">Free Play</h2>
+</div>
+
+<div class="stat">
+<small>Notes Played</small>
+<h2 id="notesPlayed">0</h2>
+</div>
+
+</section>
+
+
+<!-- PIANO KEYBOARD -->
+
+<section class="card">
+
+<div class="piano-controls">
+
+<h2 class="section-title">Virtual Piano</h2>
+
+<div>
+<button onclick="setOctave(-1)">− Octave</button>
+<button onclick="setOctave(1)">+ Octave</button>
+</div>
+
+</div>
+
+<p class="muted">
+Play using your mouse or laptop keyboard.
+</p>
+
+<div class="piano-container">
+
+<div class="keyboard" id="keyboard">
+
+<!-- GENERATED THROUGH JAVASCRIPT -->
+
+</div>
+
+</div>
+
+<p class="muted">
+White keys: A S D F G H J K
+<br>
+Black keys: W E T Y U
+</p>
+
+</section>
+
+
+<!-- MUSIC STUDIO -->
+
+<section class="card">
+
+<h2 class="section-title">Music Workspace</h2>
+
+<div class="tabs">
+
+<div class="tab active" onclick="openTab('scales',this)">
+Scales
+</div>
+
+<div class="tab" onclick="openTab('chords',this)">
+Chords
+</div>
+
+<div class="tab" onclick="openTab('melody',this)">
+Melody Studio
+</div>
+
+<div class="tab" onclick="openTab('sargam',this)">
+Sargam
+</div>
+
+<div class="tab" onclick="openTab('composition',this)">
+Composition Pad
+</div>
+
+</div>
+
+
+<!-- SCALES -->
+
+<div class="tab-content active" id="scales">
+
+<h3>Scale Practice</h3>
+
+<br>
+
+<select id="scaleSelect">
+
+<option value="major">Major Scale</option>
+<option value="minor">Natural Minor Scale</option>
+<option value="harmonic">Harmonic Minor</option>
+<option value="pentatonic">Major Pentatonic</option>
+<option value="blues">Blues Scale</option>
+
+</select>
+
+<select id="rootSelect">
+
+<option value="C">C</option>
+<option value="D">D</option>
+<option value="E">E</option>
+<option value="F">F</option>
+<option value="G">G</option>
+<option value="A">A</option>
+<option value="B">B</option>
+
+</select>
+
+<div class="action-row">
+
+<button class="primary" onclick="playScale()">
+Play Scale
+</button>
+
+<button onclick="showScale()">
+Show Notes
+</button>
+
+</div>
+
+<div class="note-display" id="scaleNotes">
+Select a scale to begin.
+</div>
+
+</div>
+
+
+<!-- CHORDS -->
+
+<div class="tab-content" id="chords">
+
+<h3>Chord Practice</h3>
+
+<br>
+
+<select id="chordSelect">
+
+<option value="major">Major</option>
+<option value="minor">Minor</option>
+<option value="diminished">Diminished</option>
+<option value="augmented">Augmented</option>
+<option value="major7">Major 7th</option>
+<option value="minor7">Minor 7th</option>
+<option value="dominant7">Dominant 7th</option>
+
+</select>
+
+<select id="chordRoot">
+
+<option>C</option>
+<option>D</option>
+<option>E</option>
+<option>F</option>
+<option>G</option>
+<option>A</option>
+<option>B</option>
+
+</select>
+
+<div class="action-row">
+
+<button class="primary" onclick="playChord()">
+Play Chord
+</button>
+
+<button onclick="showChord()">
+Show Notes
+</button>
+
+</div>
+
+<div class="note-display" id="chordNotes">
+Select a chord to begin.
+</div>
+
+</div>
+
+
+<!-- MELODY -->
+
+<div class="tab-content" id="melody">
+
+<h3>Melody Studio</h3>
+
+<p class="muted">
+Experiment with note sequences and melodic patterns.
+</p>
+
+<textarea
+class="composition-area"
+id="melodyInput"
+placeholder="Example: C D E G E D C"
+></textarea>
+
+<div class="action-row">
+
+<button class="primary" onclick="playMelody()">
+Play Melody
+</button>
+
+<button onclick="clearMelody()">
+Clear
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SARGAM -->
+
+<div class="tab-content" id="sargam">
+
+<h3>Sargam Practice</h3>
+
+<p class="muted">
+Practice Indian classical note sequences.
+</p>
+
+<div class="note-display">
+
+<span class="note-chip">Sa</span>
+<span class="note-chip">Re</span>
+<span class="note-chip">Ga</span>
+<span class="note-chip">Ma</span>
+<span class="note-chip">Pa</span>
+<span class="note-chip">Dha</span>
+<span class="note-chip">Ni</span>
+<span class="note-chip">Sa'</span>
+
+</div>
+
+<textarea
+class="composition-area"
+id="sargamInput"
+placeholder="Example: Sa Re Ga Ma | Ga Re Sa"
+></textarea>
+
+<div class="action-row">
+
+<button class="primary" onclick="playSargam()">
+Play Sargam
+</button>
+
+<button onclick="clearSargam()">
+Clear
+</button>
+
+</div>
+
+</div>
+
+
+<!-- COMPOSITION -->
+
+<div class="tab-content" id="composition">
+
+<h3>Composition Pad</h3>
+
+<p class="muted">
+Create, record and replay your musical ideas.
+</p>
+
+<div class="note-display" id="recordedNotes">
+Your recorded notes will appear here.
+</div>
+
+<div class="action-row">
+
+<button class="primary" onclick="startRecording()">
+Start Recording
+</button>
+
+<button onclick="stopRecording()">
+Stop Recording
+</button>
+
+<button onclick="replayRecording()">
+Replay
+</button>
+
+<button onclick="clearRecording()">
+Clear
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* AUDIO ENGINE */
+
+const audioContext = new (
+  window.AudioContext ||
+  window.webkitAudioContext
+)();
+
+let octave = 4;
+let played = 0;
+
+const noteMap = {
+  A:"C",
+  W:"C#",
+  S:"D",
+  E:"D#",
+  D:"E",
+  F:"F",
+  T:"F#",
+  G:"G",
+  Y:"G#",
+  H:"A",
+  U:"A#",
+  J:"B",
+  K:"C"
+};
+
+const semitones = {
+  C:0, "C#":1,
+  D:2, "D#":3,
+  E:4, F:5,
+  "F#":6, G:7,
+  "G#":8, A:9,
+  "A#":10, B:11
+};
+
+const whiteNotes = ["C","D","E","F","G","A","B","C"];
+const blackNotes = ["C#","D#","F#","G#","A#"];
+
+const blackPositions = [45,110,240,305,370];
+
+const keyMap = {
+  C:"A",
+  "C#":"W",
+  D:"S",
+  "D#":"E",
+  E:"D",
+  F:"F",
+  "F#":"T",
+  G:"G",
+  "G#":"Y",
+  A:"H",
+  "A#":"U",
+  B:"J",
+  C2:"K"
+};
+
+function frequency(note,oct) {
+
+  return 440 * Math.pow(
+    2,
+    (oct * 12 + semitones[note] - 57) / 12
+  );
+
+}
+
+function playNote(note,oct=octave,duration=.8) {
+
+  if(audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  const freq = frequency(note,oct);
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "triangle";
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(
+    .0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .20,
+    audioContext.currentTime + .015
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,
+    audioContext.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + duration);
+
+  played++;
+
+  document.getElementById("notesPlayed").innerText = played;
+
+}
+
+
+/* GENERATE KEYBOARD */
+
+function generateKeyboard() {
+
+  const keyboard = document.getElementById("keyboard");
+
+  keyboard.innerHTML = "";
+
+  whiteNotes.forEach((note,index)=>{
+
+    const key = document.createElement("div");
+
+    key.className = "white-key";
+
+    key.innerHTML = `
+      ${note}
+      <br>
+      <small>${Object.keys(keyMap).find(k=>keyMap[k]===note)}</small>
+    `;
+
+    key.addEventListener("pointerdown",()=>{
+
+      playNote(note,index===7?octave+1:octave);
+
+      key.classList.add("active");
+
+    });
+
+    key.addEventListener("pointerup",()=>{
+      key.classList.remove("active");
+    });
+
+    keyboard.appendChild(key);
+
+  });
+
+  blackNotes.forEach((note,index)=>{
+
+    const key = document.createElement("div");
+
+    key.className = "black-key";
+
+    key.style.left = blackPositions[index]+"px";
+
+    key.innerHTML = note;
+
+    key.addEventListener("pointerdown",()=>{
+
+      playNote(note);
+
+      key.classList.add("active");
+
+    });
+
+    key.addEventListener("pointerup",()=>{
+      key.classList.remove("active");
+    });
+
+    keyboard.appendChild(key);
+
+  });
+
+}
+
+generateKeyboard();
+
+
+/* LAPTOP KEYBOARD */
+
+document.addEventListener("keydown",e=>{
+
+  if(e.repeat) return;
+
+  if(
+    ["INPUT","TEXTAREA","SELECT"].includes(
+      document.activeElement.tagName
+    )
+  ) return;
+
+  const key = e.key.toUpperCase();
+
+  if(noteMap[key]) {
+
+    playNote(noteMap[key]);
+
+  }
+
+});
+
+
+/* OCTAVE */
+
+function setOctave(value) {
+
+  octave = Math.max(1,Math.min(7,octave+value));
+
+}
+
+
+/* TABS */
+
+function openTab(id,element) {
+
+  document.querySelectorAll(".tab-content")
+    .forEach(t=>t.classList.remove("active"));
+
+  document.querySelectorAll(".tab")
+    .forEach(t=>t.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  element.classList.add("active");
+
+  document.getElementById("currentMode").innerText =
+    element.innerText;
+
+}
+
+
+/* SCALES */
+
+const scaleIntervals = {
+
+  major:[0,2,4,5,7,9,11,12],
+
+  minor:[0,2,3,5,7,8,10,12],
+
+  harmonic:[0,2,3,5,7,8,11,12],
+
+  pentatonic:[0,2,4,7,9,12],
+
+  blues:[0,3,5,6,7,10,12]
+
+};
+
+const chromatic = [
+  "C","C#","D","D#","E","F",
+  "F#","G","G#","A","A#","B"
+];
+
+function getScale() {
+
+  const root = document.getElementById("rootSelect").value;
+
+  const type = document.getElementById("scaleSelect").value;
+
+  const start = semitones[root];
+
+  return scaleIntervals[type].map(i=>
+    chromatic[(start+i)%12]
+  );
+
+}
+
+function showScale() {
+
+  const notes = getScale();
+
+  document.getElementById("scaleNotes").innerHTML =
+    notes.map(n=>`<span class="note-chip">${n}</span>`).join("");
+
+}
+
+async function playScale() {
+
+  const notes = getScale();
+
+  for(const n of notes) {
+
+    playNote(n);
+
+    await new Promise(r=>setTimeout(r,400));
+
+  }
+
+}
+
+
+/* CHORDS */
+
+const chordIntervals = {
+
+  major:[0,4,7],
+  minor:[0,3,7],
+  diminished:[0,3,6],
+  augmented:[0,4,8],
+  major7:[0,4,7,11],
+  minor7:[0,3,7,10],
+  dominant7:[0,4,7,10]
+
+};
+
+function getChord() {
+
+  const root = document.getElementById("chordRoot").value;
+
+  const type = document.getElementById("chordSelect").value;
+
+  return chordIntervals[type].map(i=>
+    chromatic[(semitones[root]+i)%12]
+  );
+
+}
+
+function showChord() {
+
+  document.getElementById("chordNotes").innerHTML =
+    getChord().map(n=>
+      `<span class="note-chip">${n}</span>`
+    ).join("");
+
+}
+
+function playChord() {
+
+  getChord().forEach(n=>playNote(n));
+
+}
+
+
+/* MELODY */
+
+async function playMelody() {
+
+  const notes = document.getElementById("melodyInput")
+    .value.toUpperCase()
+    .trim()
+    .split(/\s+/);
+
+  for(const note of notes) {
+
+    if(semitones[note] !== undefined) {
+
+      playNote(note);
+
+      await new Promise(r=>setTimeout(r,350));
+
+    }
+
+  }
+
+}
+
+function clearMelody() {
+
+  document.getElementById("melodyInput").value="";
+
+}
+
+
+/* SARGAM */
+
+const sargamMap = {
+
+  SA:"C",
+  RE:"D",
+  GA:"E",
+  MA:"F",
+  PA:"G",
+  DHA:"A",
+  NI:"B"
+
+};
+
+async function playSargam() {
+
+  const sequence = document.getElementById("sargamInput")
+    .value.toUpperCase()
+    .replace(/\|/g," ")
+    .trim()
+    .split(/\s+/);
+
+  for(const item of sequence) {
+
+    if(sargamMap[item]) {
+
+      playNote(sargamMap[item]);
+
+      await new Promise(r=>setTimeout(r,350));
+
+    }
+
+  }
+
+}
+
+function clearSargam() {
+
+  document.getElementById("sargamInput").value="";
+
+}
+
+
+/* COMPOSITION RECORDING */
+
+let recording = false;
+let recorded = [];
+
+function startRecording() {
+
+  recording = true;
+  recorded = [];
+
+  document.getElementById("recordedNotes").innerText =
+    "Recording...";
+
+}
+
+function stopRecording() {
+
+  recording = false;
+
+  document.getElementById("recordedNotes").innerHTML =
+    recorded.map(n=>
+      `<span class="note-chip">${n}</span>`
+    ).join("");
+
+}
+
+function replayRecording() {
+
+  recorded.forEach((n,i)=>{
+
+    setTimeout(()=>playNote(n),i*450);
+
+  });
+
+}
+
+function clearRecording() {
+
+  recorded = [];
+
+  document.getElementById("recordedNotes").innerText =
+    "Your recorded notes will appear here.";
+
+}
+
+const originalPlayNote = playNote;
+
+playNote = function(note,oct=octave,duration=.8) {
+
+  if(recording) recorded.push(note);
+
+  originalPlayNote(note,oct,duration);
+
+};
+
+
+/* STOP */
+
+function stopAll() {
+
+  audioContext.suspend();
+
+  setTimeout(()=>{
+    audioContext.resume();
+  },100);
+
+}
+
+</script>
+
+</body>
+</html>
