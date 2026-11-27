@@ -16,16 +16,19 @@
 }
 
 body {
-  font-family: "Segoe UI", sans-serif;
+  font-family:"Segoe UI",sans-serif;
   background:#f6f7fb;
   color:#222;
   padding:30px;
 }
 
+/* NAVIGATION */
+
 .top-nav {
   display:flex;
   gap:12px;
   margin-bottom:35px;
+  flex-wrap:wrap;
 }
 
 .top-nav a {
@@ -41,6 +44,8 @@ body {
   color:#795cf6;
   font-weight:600;
 }
+
+/* HEADER */
 
 .header {
   display:flex;
@@ -58,6 +63,8 @@ body {
   color:#888;
   margin-top:7px;
 }
+
+/* CARDS */
 
 .card {
   background:white;
@@ -77,6 +84,7 @@ body {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:20px;
+  margin-bottom:22px;
 }
 
 .stat {
@@ -95,6 +103,39 @@ body {
   font-size:26px;
 }
 
+/* BUTTONS */
+
+button, select, input {
+  padding:11px 17px;
+  border:1px solid #e8e6f0;
+  border-radius:11px;
+  background:white;
+  cursor:pointer;
+  font-size:13px;
+  font-family:inherit;
+}
+
+button.primary {
+  background:#8872f6;
+  color:white;
+  border:none;
+}
+
+button:hover {
+  opacity:.85;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.muted {
+  color:#999;
+  font-size:13px;
+  line-height:1.7;
+}
+
 /* PIANO */
 
 .piano-container {
@@ -105,7 +146,7 @@ body {
 .keyboard {
   display:flex;
   position:relative;
-  width:max-content;
+  width:520px;
   height:230px;
   margin:auto;
 }
@@ -119,12 +160,14 @@ body {
   position:relative;
   cursor:pointer;
   display:flex;
-  justify-content:center;
-  align-items:flex-end;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
   padding-bottom:12px;
   color:#777;
   font-size:12px;
   user-select:none;
+  transition:background .15s, transform .15s;
 }
 
 .white-key.active {
@@ -143,8 +186,9 @@ body {
   cursor:pointer;
   color:white;
   display:flex;
-  justify-content:center;
-  align-items:flex-end;
+  justify-content:flex-end;
+  align-items:center;
+  flex-direction:column;
   padding-bottom:10px;
   font-size:11px;
   user-select:none;
@@ -153,6 +197,40 @@ body {
 .black-key.active {
   background:#8065f5;
 }
+
+/* CHORD HIGHLIGHT */
+
+.white-key.chord-highlight {
+  background:#e5ddff;
+  border:2px solid #a18aff;
+  color:#674de0;
+}
+
+.black-key.chord-highlight {
+  background:#7056df;
+  border:2px solid #b5a5ff;
+}
+
+.white-key.next-note {
+  background:#bce9c8;
+  border:3px solid #55ad70;
+  color:#236b39;
+  box-shadow:0 0 15px rgba(85,173,112,.3);
+}
+
+.black-key.next-note {
+  background:#55ad70;
+  border:3px solid #236b39;
+  box-shadow:0 0 15px rgba(85,173,112,.3);
+}
+
+.white-key.correct-note,
+.black-key.correct-note {
+  background:#bce9c8;
+  border:3px solid #55ad70;
+}
+
+/* PIANO CONTROLS */
 
 .piano-controls {
   display:flex;
@@ -163,26 +241,7 @@ body {
   margin-bottom:20px;
 }
 
-button, select {
-  padding:11px 17px;
-  border:1px solid #e8e6f0;
-  border-radius:11px;
-  background:white;
-  cursor:pointer;
-  font-size:13px;
-}
-
-button.primary {
-  background:#8872f6;
-  color:white;
-  border:none;
-}
-
-button:hover {
-  opacity:.85;
-}
-
-/* STUDIO TABS */
+/* TABS */
 
 .tabs {
   display:flex;
@@ -213,41 +272,7 @@ button:hover {
   display:block;
 }
 
-.practice-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.practice-item {
-  padding:20px;
-  border:1px solid #eee;
-  border-radius:16px;
-}
-
-.practice-item h3 {
-  margin-bottom:10px;
-}
-
-.muted {
-  color:#999;
-  font-size:13px;
-  line-height:1.7;
-}
-
-/* COMPOSITION */
-
-.composition-area {
-  width:100%;
-  min-height:160px;
-  border:1px solid #eee;
-  border-radius:14px;
-  padding:15px;
-  font-family:inherit;
-  resize:vertical;
-  outline:none;
-  margin:15px 0;
-}
+/* NOTES */
 
 .note-display {
   min-height:55px;
@@ -274,6 +299,122 @@ button:hover {
   flex-wrap:wrap;
   margin-top:15px;
 }
+
+.composition-area {
+  width:100%;
+  min-height:160px;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:15px;
+  font-family:inherit;
+  resize:vertical;
+  outline:none;
+  margin:15px 0;
+}
+
+/* CHORD LEARNING */
+
+.chord-learning {
+  margin-top:28px;
+  padding:23px;
+  background:#f8f7fc;
+  border:1px solid #ece8f7;
+  border-radius:18px;
+}
+
+.chord-learning h3 {
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.chord-input-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.chord-input-row input {
+  width:230px;
+  cursor:text;
+}
+
+.chord-guide {
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.chord-progress {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+
+.chord-step {
+  min-width:65px;
+  text-align:center;
+  padding:13px;
+  border-radius:12px;
+  background:#f2f0f8;
+  border:1px solid #e9e5f2;
+  font-weight:600;
+  transition:.2s;
+}
+
+.chord-step.current {
+  background:#dcd3ff;
+  border-color:#8872f6;
+  color:#674de0;
+}
+
+.chord-step.completed {
+  background:#e1f3e5;
+  border-color:#bce9c8;
+  color:#39834e;
+}
+
+.next-instruction {
+  font-size:16px;
+  font-weight:600;
+  color:#674de0;
+  margin:15px 0;
+}
+
+.chord-status {
+  color:#888;
+  font-size:13px;
+  margin-top:10px;
+}
+
+.chord-help {
+  margin-top:15px;
+  font-size:12px;
+  color:#999;
+  line-height:1.7;
+}
+
+/* PRACTICE */
+
+.practice-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.practice-item {
+  padding:20px;
+  border:1px solid #eee;
+  border-radius:16px;
+}
+
+.practice-item h3 {
+  margin-bottom:10px;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:850px) {
 
@@ -325,9 +466,7 @@ button:hover {
 <p>Learn • Practice • Experiment • Compose</p>
 </div>
 
-<div>
 <button onclick="stopAll()">Stop Playback</button>
-</div>
 
 </header>
 
@@ -354,7 +493,7 @@ button:hover {
 </section>
 
 
-<!-- PIANO KEYBOARD -->
+<!-- VIRTUAL PIANO -->
 
 <section class="card">
 
@@ -375,11 +514,7 @@ Play using your mouse or laptop keyboard.
 
 <div class="piano-container">
 
-<div class="keyboard" id="keyboard">
-
-<!-- GENERATED THROUGH JAVASCRIPT -->
-
-</div>
+<div class="keyboard" id="keyboard"></div>
 
 </div>
 
@@ -392,7 +527,7 @@ Black keys: W E T Y U
 </section>
 
 
-<!-- MUSIC STUDIO -->
+<!-- MUSIC WORKSPACE -->
 
 <section class="card">
 
@@ -455,13 +590,8 @@ Composition Pad
 
 <div class="action-row">
 
-<button class="primary" onclick="playScale()">
-Play Scale
-</button>
-
-<button onclick="showScale()">
-Show Notes
-</button>
+<button class="primary" onclick="playScale()">Play Scale</button>
+<button onclick="showScale()">Show Notes</button>
 
 </div>
 
@@ -506,18 +636,81 @@ Select a scale to begin.
 
 <div class="action-row">
 
-<button class="primary" onclick="playChord()">
-Play Chord
-</button>
-
-<button onclick="showChord()">
-Show Notes
-</button>
+<button class="primary" onclick="playChord()">Play Chord</button>
+<button onclick="showChord()">Show Notes</button>
 
 </div>
 
 <div class="note-display" id="chordNotes">
 Select a chord to begin.
+</div>
+
+
+<!-- CHORD LEARNING MODE -->
+
+<div class="chord-learning">
+
+<h3>Chord Learning Mode</h3>
+
+<p class="muted">
+Enter a chord name. The piano will highlight every chord key and guide you through each note.
+</p>
+
+<div class="chord-input-row">
+
+<input
+type="text"
+id="chordInput"
+placeholder="Example: C, Am, G7, Fmaj7"
+autocomplete="off"
+>
+
+<button class="primary" onclick="loadLearningChord()">
+Show Chord
+</button>
+
+</div>
+
+<div class="chord-guide">
+
+<h3 id="learningChordName">Chord Practice</h3>
+
+<p class="muted">
+Purple = Chord notes | Green = Play this note next
+</p>
+
+<div class="chord-progress" id="chordProgress"></div>
+
+<p class="next-instruction" id="nextInstruction">
+Enter a chord to begin.
+</p>
+
+<p class="chord-status" id="chordStatus">
+Waiting for chord.
+</p>
+
+<div class="action-row">
+
+<button class="primary" onclick="nextChordNote()">
+Next Note →
+</button>
+
+<button onclick="resetChordPractice()">
+Reset
+</button>
+
+<button onclick="playFullChord()">
+Play Full Chord
+</button>
+
+</div>
+
+<p class="chord-help">
+Supported examples: C, Cm, C#, Db, Am, Dm, G7, Cmaj7, Am7, Bdim, Csus2, Csus4.
+</p>
+
+</div>
+
 </div>
 
 </div>
@@ -541,13 +734,8 @@ placeholder="Example: C D E G E D C"
 
 <div class="action-row">
 
-<button class="primary" onclick="playMelody()">
-Play Melody
-</button>
-
-<button onclick="clearMelody()">
-Clear
-</button>
+<button class="primary" onclick="playMelody()">Play Melody</button>
+<button onclick="clearMelody()">Clear</button>
 
 </div>
 
@@ -585,13 +773,8 @@ placeholder="Example: Sa Re Ga Ma | Ga Re Sa"
 
 <div class="action-row">
 
-<button class="primary" onclick="playSargam()">
-Play Sargam
-</button>
-
-<button onclick="clearSargam()">
-Clear
-</button>
+<button class="primary" onclick="playSargam()">Play Sargam</button>
+<button onclick="clearSargam()">Clear</button>
 
 </div>
 
@@ -614,21 +797,10 @@ Your recorded notes will appear here.
 
 <div class="action-row">
 
-<button class="primary" onclick="startRecording()">
-Start Recording
-</button>
-
-<button onclick="stopRecording()">
-Stop Recording
-</button>
-
-<button onclick="replayRecording()">
-Replay
-</button>
-
-<button onclick="clearRecording()">
-Clear
-</button>
+<button class="primary" onclick="startRecording()">Start Recording</button>
+<button onclick="stopRecording()">Stop Recording</button>
+<button onclick="replayRecording()">Replay</button>
+<button onclick="clearRecording()">Clear</button>
 
 </div>
 
@@ -639,7 +811,9 @@ Clear
 
 <script>
 
-/* AUDIO ENGINE */
+/* =====================================
+   AUDIO ENGINE
+===================================== */
 
 const audioContext = new (
   window.AudioContext ||
@@ -649,104 +823,153 @@ const audioContext = new (
 let octave = 4;
 let played = 0;
 
-const noteMap = {
-  A:"C",
-  W:"C#",
-  S:"D",
-  E:"D#",
-  D:"E",
-  F:"F",
-  T:"F#",
-  G:"G",
-  Y:"G#",
-  H:"A",
-  U:"A#",
-  J:"B",
-  K:"C"
-};
+let activeOscillators = [];
 
-const semitones = {
-  C:0, "C#":1,
-  D:2, "D#":3,
-  E:4, F:5,
-  "F#":6, G:7,
-  "G#":8, A:9,
-  "A#":10, B:11
-};
+function frequency(note, oct) {
 
-const whiteNotes = ["C","D","E","F","G","A","B","C"];
-const blackNotes = ["C#","D#","F#","G#","A#"];
+  const midi =
+    12 * (oct + 1) + semitones[note];
 
-const blackPositions = [45,110,240,305,370];
-
-const keyMap = {
-  C:"A",
-  "C#":"W",
-  D:"S",
-  "D#":"E",
-  E:"D",
-  F:"F",
-  "F#":"T",
-  G:"G",
-  "G#":"Y",
-  A:"H",
-  "A#":"U",
-  B:"J",
-  C2:"K"
-};
-
-function frequency(note,oct) {
-
-  return 440 * Math.pow(
-    2,
-    (oct * 12 + semitones[note] - 57) / 12
-  );
+  return 440 * Math.pow(2, (midi - 69) / 12);
 
 }
 
-function playNote(note,oct=octave,duration=.8) {
+function playNote(note, oct = octave, duration = .8) {
 
-  if(audioContext.state === "suspended") {
+  if (audioContext.state === "suspended") {
     audioContext.resume();
   }
 
-  const freq = frequency(note,oct);
+  if (semitones[note] === undefined) return;
 
   const osc = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
   osc.type = "triangle";
-  osc.frequency.value = freq;
+  osc.frequency.value = frequency(note, oct);
 
-  gain.gain.setValueAtTime(
-    .0001,
-    audioContext.currentTime
-  );
+  const now = audioContext.currentTime;
 
-  gain.gain.exponentialRampToValueAtTime(
-    .20,
-    audioContext.currentTime + .015
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    .0001,
-    audioContext.currentTime + duration
-  );
+  gain.gain.setValueAtTime(.0001, now);
+  gain.gain.exponentialRampToValueAtTime(.20, now + .015);
+  gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
 
   osc.connect(gain);
   gain.connect(audioContext.destination);
 
-  osc.start();
-  osc.stop(audioContext.currentTime + duration);
+  osc.start(now);
+  osc.stop(now + duration);
+
+  activeOscillators.push(osc);
+
+  osc.onended = () => {
+    activeOscillators = activeOscillators.filter(o => o !== osc);
+  };
 
   played++;
 
   document.getElementById("notesPlayed").innerText = played;
 
+  if (recording) {
+    recorded.push({
+      note,
+      oct,
+      time: performance.now()
+    });
+    renderRecording();
+  }
+
+  checkChordNote(note, oct);
+
+}
+
+function stopAll() {
+
+  activeOscillators.forEach(osc => {
+    try {
+      osc.stop();
+    } catch(e) {}
+  });
+
+  activeOscillators = [];
+
+  stopSequence = true;
+
 }
 
 
-/* GENERATE KEYBOARD */
+/* =====================================
+   NOTE DEFINITIONS
+===================================== */
+
+const semitones = {
+  C:0,
+  "C#":1,
+  Db:1,
+  D:2,
+  "D#":3,
+  Eb:3,
+  E:4,
+  F:5,
+  "F#":6,
+  Gb:6,
+  G:7,
+  "G#":8,
+  Ab:8,
+  A:9,
+  "A#":10,
+  Bb:10,
+  B:11
+};
+
+const chromatic = [
+  "C","C#","D","D#","E","F",
+  "F#","G","G#","A","A#","B"
+];
+
+const whiteNotes = [
+  "C","D","E","F","G","A","B","C"
+];
+
+const blackNotes = [
+  "C#","D#","F#","G#","A#"
+];
+
+const blackPositions = [
+  45,110,240,305,370
+];
+
+
+/* LAPTOP KEY MAPPING */
+
+const noteMap = {
+
+  A:{note:"C",offset:0},
+  W:{note:"C#",offset:0},
+
+  S:{note:"D",offset:0},
+  E:{note:"D#",offset:0},
+
+  D:{note:"E",offset:0},
+  F:{note:"F",offset:0},
+
+  T:{note:"F#",offset:0},
+  G:{note:"G",offset:0},
+
+  Y:{note:"G#",offset:0},
+  H:{note:"A",offset:0},
+
+  U:{note:"A#",offset:0},
+  J:{note:"B",offset:0},
+
+  K:{note:"C",offset:1}
+
+};
+
+
+/* =====================================
+   KEYBOARD GENERATION
+===================================== */
 
 function generateKeyboard() {
 
@@ -754,27 +977,41 @@ function generateKeyboard() {
 
   keyboard.innerHTML = "";
 
-  whiteNotes.forEach((note,index)=>{
+  whiteNotes.forEach((note,index) => {
 
     const key = document.createElement("div");
 
     key.className = "white-key";
+    key.dataset.note = note;
+    key.dataset.octaveOffset = index === 7 ? 1 : 0;
+
+    const laptopKey = Object.keys(noteMap).find(k =>
+      noteMap[k].note === note &&
+      noteMap[k].offset === (index === 7 ? 1 : 0)
+    );
 
     key.innerHTML = `
-      ${note}
-      <br>
-      <small>${Object.keys(keyMap).find(k=>keyMap[k]===note)}</small>
+      <span>${note}</span>
+      <small>${laptopKey || ""}</small>
     `;
 
-    key.addEventListener("pointerdown",()=>{
+    key.addEventListener("pointerdown", e => {
 
-      playNote(note,index===7?octave+1:octave);
+      e.preventDefault();
+
+      const offset = index === 7 ? 1 : 0;
 
       key.classList.add("active");
 
+      playNote(note, octave + offset);
+
     });
 
-    key.addEventListener("pointerup",()=>{
+    key.addEventListener("pointerup", () => {
+      key.classList.remove("active");
+    });
+
+    key.addEventListener("pointerleave", () => {
       key.classList.remove("active");
     });
 
@@ -782,25 +1019,37 @@ function generateKeyboard() {
 
   });
 
-  blackNotes.forEach((note,index)=>{
+
+  blackNotes.forEach((note,index) => {
 
     const key = document.createElement("div");
 
     key.className = "black-key";
+    key.dataset.note = note;
+    key.dataset.octaveOffset = 0;
 
-    key.style.left = blackPositions[index]+"px";
+    key.style.left = blackPositions[index] + "px";
 
-    key.innerHTML = note;
+    key.innerHTML = `
+      <span>${note}</span>
+      <small>${["W","E","T","Y","U"][index]}</small>
+    `;
 
-    key.addEventListener("pointerdown",()=>{
+    key.addEventListener("pointerdown", e => {
 
-      playNote(note);
+      e.preventDefault();
 
       key.classList.add("active");
 
+      playNote(note, octave);
+
     });
 
-    key.addEventListener("pointerup",()=>{
+    key.addEventListener("pointerup", () => {
+      key.classList.remove("active");
+    });
+
+    key.addEventListener("pointerleave", () => {
       key.classList.remove("active");
     });
 
@@ -813,13 +1062,15 @@ function generateKeyboard() {
 generateKeyboard();
 
 
-/* LAPTOP KEYBOARD */
+/* =====================================
+   LAPTOP KEYBOARD INPUT
+===================================== */
 
-document.addEventListener("keydown",e=>{
+document.addEventListener("keydown", e => {
 
-  if(e.repeat) return;
+  if (e.repeat) return;
 
-  if(
+  if (
     ["INPUT","TEXTAREA","SELECT"].includes(
       document.activeElement.tagName
     )
@@ -827,33 +1078,72 @@ document.addEventListener("keydown",e=>{
 
   const key = e.key.toUpperCase();
 
-  if(noteMap[key]) {
+  const mapped = noteMap[key];
 
-    playNote(noteMap[key]);
+  if (!mapped) return;
 
-  }
+  playNote(
+    mapped.note,
+    octave + mapped.offset
+  );
+
+  highlightPhysicalKey(mapped.note, mapped.offset);
 
 });
 
+document.addEventListener("keyup", e => {
 
-/* OCTAVE */
+  const key = e.key.toUpperCase();
+  const mapped = noteMap[key];
 
-function setOctave(value) {
+  if (!mapped) return;
 
-  octave = Math.max(1,Math.min(7,octave+value));
+  document.querySelectorAll(".white-key,.black-key")
+    .forEach(el => el.classList.remove("active"));
+
+});
+
+function highlightPhysicalKey(note, offset) {
+
+  const key = [...document.querySelectorAll(".white-key,.black-key")]
+    .find(el =>
+      el.dataset.note === note &&
+      Number(el.dataset.octaveOffset) === offset
+    );
+
+  if (!key) return;
+
+  key.classList.add("active");
+
+  setTimeout(() => {
+    key.classList.remove("active");
+  },150);
 
 }
 
 
-/* TABS */
+/* =====================================
+   OCTAVE CONTROL
+===================================== */
+
+function setOctave(value) {
+
+  octave = Math.max(1,Math.min(7,octave + value));
+
+}
+
+
+/* =====================================
+   TAB NAVIGATION
+===================================== */
 
 function openTab(id,element) {
 
   document.querySelectorAll(".tab-content")
-    .forEach(t=>t.classList.remove("active"));
+    .forEach(t => t.classList.remove("active"));
 
   document.querySelectorAll(".tab")
-    .forEach(t=>t.classList.remove("active"));
+    .forEach(t => t.classList.remove("active"));
 
   document.getElementById(id).classList.add("active");
 
@@ -865,7 +1155,32 @@ function openTab(id,element) {
 }
 
 
-/* SCALES */
+/* =====================================
+   SEQUENCE PLAYBACK
+===================================== */
+
+let stopSequence = false;
+
+async function playSequence(notes, delay = 400) {
+
+  stopSequence = false;
+
+  for (const note of notes) {
+
+    if (stopSequence) break;
+
+    playNote(note);
+
+    await new Promise(resolve => setTimeout(resolve,delay));
+
+  }
+
+}
+
+
+/* =====================================
+   SCALES
+===================================== */
 
 const scaleIntervals = {
 
@@ -881,11 +1196,6 @@ const scaleIntervals = {
 
 };
 
-const chromatic = [
-  "C","C#","D","D#","E","F",
-  "F#","G","G#","A","A#","B"
-];
-
 function getScale() {
 
   const root = document.getElementById("rootSelect").value;
@@ -894,7 +1204,7 @@ function getScale() {
 
   const start = semitones[root];
 
-  return scaleIntervals[type].map(i=>
+  return scaleIntervals[type].map(i =>
     chromatic[(start+i)%12]
   );
 
@@ -905,35 +1215,37 @@ function showScale() {
   const notes = getScale();
 
   document.getElementById("scaleNotes").innerHTML =
-    notes.map(n=>`<span class="note-chip">${n}</span>`).join("");
+    notes.map(n =>
+      `<span class="note-chip">${n}</span>`
+    ).join("");
 
 }
 
 async function playScale() {
 
-  const notes = getScale();
-
-  for(const n of notes) {
-
-    playNote(n);
-
-    await new Promise(r=>setTimeout(r,400));
-
-  }
+  await playSequence(getScale(),400);
 
 }
 
 
-/* CHORDS */
+/* =====================================
+   CHORD PRACTICE
+===================================== */
 
 const chordIntervals = {
 
   major:[0,4,7],
+
   minor:[0,3,7],
+
   diminished:[0,3,6],
+
   augmented:[0,4,8],
+
   major7:[0,4,7,11],
+
   minor7:[0,3,7,10],
+
   dominant7:[0,4,7,10]
 
 };
@@ -944,7 +1256,7 @@ function getChord() {
 
   const type = document.getElementById("chordSelect").value;
 
-  return chordIntervals[type].map(i=>
+  return chordIntervals[type].map(i =>
     chromatic[(semitones[root]+i)%12]
   );
 
@@ -952,8 +1264,10 @@ function getChord() {
 
 function showChord() {
 
+  const notes = getChord();
+
   document.getElementById("chordNotes").innerHTML =
-    getChord().map(n=>
+    notes.map(n =>
       `<span class="note-chip">${n}</span>`
     ).join("");
 
@@ -961,12 +1275,294 @@ function showChord() {
 
 function playChord() {
 
-  getChord().forEach(n=>playNote(n));
+  getChord().forEach(n => playNote(n));
 
 }
 
 
-/* MELODY */
+/* =====================================
+   CHORD LEARNING MODE
+===================================== */
+
+let learningNotes = [];
+let currentChordStep = 0;
+let learningChordOctave = 4;
+
+const learningChordTypes = {
+
+  "":[0,4,7],
+
+  "M":[0,4,7],
+  "MAJ":[0,4,7],
+  "MAJOR":[0,4,7],
+
+  "M":[0,4,7],
+  "MIN":[0,3,7],
+  "MINOR":[0,3,7],
+  "M7":[0,3,7,10],
+
+  "MAJ7":[0,4,7,11],
+
+  "7":[0,4,7,10],
+
+  "DIM":[0,3,6],
+  "DIM7":[0,3,6,9],
+
+  "AUG":[0,4,8],
+
+  "SUS2":[0,2,7],
+  "SUS4":[0,5,7],
+
+  "M7B5":[0,3,6,10]
+
+};
+
+function loadLearningChord() {
+
+  const input = document
+    .getElementById("chordInput")
+    .value.trim()
+    .replace(/\s+/g,"")
+    .toUpperCase();
+
+  const match = input.match(
+    /^([A-G])(#|B)?(MAJOR|MINOR|MAJ7|MIN7|M7B5|DIM7|SUS2|SUS4|DIM|AUG|MAJ|MIN|M7|M|7)?$/
+  );
+
+  if (!match) {
+
+    alert("Invalid chord. Examples: C, Am, G7, Fmaj7.");
+
+    return;
+
+  }
+
+  const root = match[1] + (match[2] || "");
+
+  let type = match[3] || "";
+
+  if (type === "MINOR") type = "MIN";
+  if (type === "MAJOR") type = "MAJ";
+
+  if (type === "MIN7") type = "M7";
+
+  const rootSemitone = semitones[root];
+
+  const intervals = learningChordTypes[type];
+
+  if (rootSemitone === undefined || !intervals) {
+
+    alert("This chord is not supported.");
+
+    return;
+
+  }
+
+  learningNotes = intervals.map(i =>
+    chromatic[(rootSemitone+i)%12]
+  );
+
+  currentChordStep = 0;
+
+  learningChordOctave = octave;
+
+  document.getElementById("learningChordName").innerText =
+    input + " Chord";
+
+  renderChordSteps();
+
+  highlightChordKeys();
+
+  document.getElementById("chordStatus").innerText =
+    "Chord loaded. Play the highlighted green key.";
+
+}
+
+
+/* RENDER CHORD STEPS */
+
+function renderChordSteps() {
+
+  const container = document.getElementById("chordProgress");
+
+  container.innerHTML = "";
+
+  learningNotes.forEach((note,index) => {
+
+    const step = document.createElement("div");
+
+    step.className = "chord-step";
+
+    if (index < currentChordStep) {
+      step.classList.add("completed");
+    }
+
+    if (index === currentChordStep) {
+      step.classList.add("current");
+    }
+
+    step.innerText = note;
+
+    container.appendChild(step);
+
+  });
+
+  const instruction =
+    document.getElementById("nextInstruction");
+
+  if (currentChordStep < learningNotes.length) {
+
+    instruction.innerText =
+      "Play next: " + learningNotes[currentChordStep];
+
+  } else {
+
+    instruction.innerText =
+      "Chord completed! Well played.";
+
+  }
+
+}
+
+
+/* HIGHLIGHT PIANO KEYS */
+
+function highlightChordKeys() {
+
+  document.querySelectorAll(".white-key,.black-key")
+    .forEach(key => {
+
+      key.classList.remove(
+        "chord-highlight",
+        "next-note",
+        "correct-note"
+      );
+
+    });
+
+  if (!learningNotes.length) return;
+
+  document.querySelectorAll(".white-key,.black-key")
+    .forEach(key => {
+
+      const note = key.dataset.note;
+
+      if (learningNotes.includes(note)) {
+        key.classList.add("chord-highlight");
+      }
+
+      if (
+        currentChordStep < learningNotes.length &&
+        note === learningNotes[currentChordStep]
+      ) {
+
+        key.classList.remove("chord-highlight");
+        key.classList.add("next-note");
+
+      }
+
+    });
+
+}
+
+
+/* DETECT CORRECT NOTE */
+
+function checkChordNote(note, playedOctave) {
+
+  if (!learningNotes.length) return;
+
+  if (currentChordStep >= learningNotes.length) return;
+
+  const expectedNote = learningNotes[currentChordStep];
+
+  if (note !== expectedNote) {
+
+    document.getElementById("chordStatus").innerText =
+      "Not quite. Try " + expectedNote + ".";
+
+    return;
+
+  }
+
+  currentChordStep++;
+
+  renderChordSteps();
+
+  highlightChordKeys();
+
+  if (currentChordStep === learningNotes.length) {
+
+    document.getElementById("chordStatus").innerText =
+      "All notes played correctly. Chord completed.";
+
+  } else {
+
+    document.getElementById("chordStatus").innerText =
+      "Correct! Now play " +
+      learningNotes[currentChordStep] + ".";
+
+  }
+
+}
+
+
+/* MANUAL NEXT NOTE */
+
+function nextChordNote() {
+
+  if (!learningNotes.length) return;
+
+  if (currentChordStep < learningNotes.length) {
+    currentChordStep++;
+  }
+
+  renderChordSteps();
+
+  highlightChordKeys();
+
+  document.getElementById("chordStatus").innerText =
+    "Practice moved to the next note.";
+
+}
+
+
+/* RESET CHORD */
+
+function resetChordPractice() {
+
+  if (!learningNotes.length) return;
+
+  currentChordStep = 0;
+
+  renderChordSteps();
+
+  highlightChordKeys();
+
+  document.getElementById("chordStatus").innerText =
+    "Practice restarted.";
+
+}
+
+
+/* PLAY FULL CHORD */
+
+function playFullChord() {
+
+  if (!learningNotes.length) return;
+
+  learningNotes.forEach(note => {
+
+    playNote(note,learningChordOctave);
+
+  });
+
+}
+
+
+/* =====================================
+   MELODY STUDIO
+===================================== */
 
 async function playMelody() {
 
@@ -975,28 +1571,24 @@ async function playMelody() {
     .trim()
     .split(/\s+/);
 
-  for(const note of notes) {
+  const valid = notes.filter(n =>
+    semitones[n] !== undefined
+  );
 
-    if(semitones[note] !== undefined) {
-
-      playNote(note);
-
-      await new Promise(r=>setTimeout(r,350));
-
-    }
-
-  }
+  await playSequence(valid,350);
 
 }
 
 function clearMelody() {
 
-  document.getElementById("melodyInput").value="";
+  document.getElementById("melodyInput").value = "";
 
 }
 
 
-/* SARGAM */
+/* =====================================
+   SARGAM
+===================================== */
 
 const sargamMap = {
 
@@ -1018,28 +1610,24 @@ async function playSargam() {
     .trim()
     .split(/\s+/);
 
-  for(const item of sequence) {
+  const notes = sequence
+    .filter(item => sargamMap[item])
+    .map(item => sargamMap[item]);
 
-    if(sargamMap[item]) {
-
-      playNote(sargamMap[item]);
-
-      await new Promise(r=>setTimeout(r,350));
-
-    }
-
-  }
+  await playSequence(notes,350);
 
 }
 
 function clearSargam() {
 
-  document.getElementById("sargamInput").value="";
+  document.getElementById("sargamInput").value = "";
 
 }
 
 
-/* COMPOSITION RECORDING */
+/* =====================================
+   COMPOSITION RECORDING
+===================================== */
 
 let recording = false;
 let recorded = [];
@@ -1054,29 +1642,73 @@ function startRecording() {
 
 }
 
-function stopRecording() {
+function renderRecording() {
 
-  recording = false;
+  const container = document.getElementById("recordedNotes");
 
-  document.getElementById("recordedNotes").innerHTML =
-    recorded.map(n=>
-      `<span class="note-chip">${n}</span>`
-    ).join("");
+  container.innerHTML = "";
 
-}
+  recorded.forEach(item => {
 
-function replayRecording() {
+    const chip = document.createElement("span");
 
-  recorded.forEach((n,i)=>{
+    chip.className = "note-chip";
+    chip.innerText = item.note;
 
-    setTimeout(()=>playNote(n),i*450);
+    container.appendChild(chip);
 
   });
 
 }
 
+function stopRecording() {
+
+  recording = false;
+
+  renderRecording();
+
+}
+
+async function replayRecording() {
+
+  if (!recorded.length) return;
+
+  stopAll();
+
+  const copy = [...recorded];
+
+  const firstTime = copy[0].time;
+
+  for (let i=0;i<copy.length;i++) {
+
+    if (stopSequence) break;
+
+    const item = copy[i];
+
+    if (i > 0) {
+
+      const delay = Math.min(
+        1500,
+        Math.max(60,item.time-copy[i-1].time)
+      );
+
+      await new Promise(resolve =>
+        setTimeout(resolve,delay)
+      );
+
+    }
+
+    if (stopSequence) break;
+
+    playNote(item.note,item.oct);
+
+  }
+
+}
+
 function clearRecording() {
 
+  recording = false;
   recorded = [];
 
   document.getElementById("recordedNotes").innerText =
@@ -1084,30 +1716,12 @@ function clearRecording() {
 
 }
 
-const originalPlayNote = playNote;
 
-playNote = function(note,oct=octave,duration=.8) {
-
-  if(recording) recorded.push(note);
-
-  originalPlayNote(note,oct,duration);
-
-};
-
-
-/* STOP */
-
-function stopAll() {
-
-  audioContext.suspend();
-
-  setTimeout(()=>{
-    audioContext.resume();
-  },100);
-
-}
+/* =====================================
+   END
+===================================== */
 
 </script>
 
 </body>
-</html>
+</html>  
